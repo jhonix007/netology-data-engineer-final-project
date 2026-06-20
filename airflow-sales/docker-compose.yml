@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  airflow:
+    image: apache/airflow:2.9.0
+    container_name: airflow-sales
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW_UID=50000
+      - DB_USER=${DB_USER:-dw_user}
+      - DB_PASS=${DB_PASS}
+      - DB_HOST=${DB_HOST:-host.docker.internal}
+      - DB_PORT=${DB_PORT:-5433}
+      - DB_NAME=${DB_NAME:-sales_dw}
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./etl:/opt/airflow/etl
+      - ./sql:/opt/airflow/sql
+    ports:
+      - "8080:8080"
+    command: standalone
